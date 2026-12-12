@@ -13,3 +13,10 @@ Gaya: avatar-realistik (rakaman telefon handheld, grade filem hangat). Watak: ka
 Hook (2 s): **3 JAM RAKAM, 0 VIDEO SIAP 😭**
 
 Kad punchline antara E dan S: "Masalah dia bukan kau..." / "...cara kau buat video."
+
+## Hasil
+- Klip akhir dijana dengan **Omni Flash 1.2** (Omni photo gagal di server); hantar satu demi satu — serentak cenderung gagal.
+  K1 `aij_P28wCroKCj9r95fW`, K2 `aij_VDp1M9Ui1fpH6UvI`, K3 `aij_9t1j7YMx-uoBunEl`, K4 `aij_ip0xe7eN7IOFpv_W`.
+- Masa dialog: `python tools/transkrip.py klip/K*.mp4` (faster-whisper).
+- Render: `python tools/cantum.py` → `video/LiveLah-v1.mp4` (52.8 s, 1080×1920, 30 fps, ~27 MB) + `-kecil`.
+- Cover: `cover/Cover LiveLah AI Studio.png`. Caption: `caption-livelah.md`.

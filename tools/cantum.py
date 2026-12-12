@@ -1,12 +1,12 @@
-"""v5 'Senyum Dia Bahaya!' versi REALISTIK: rakaman telefon, grade filem hangat (LUT), goyang handheld,
-cut laju, SFX, freeze-frame, bar breaking news, kad punchline.
-Guna: python tools/lut.py && python tools/cantum5.py   -> ../PurpleStrips-v5.mp4 (+ -kecil)
+"""Promo LiveLah AI Studio (P.E.S.TA) versi REALISTIK: rakaman telefon, grade filem hangat (LUT),
+goyang handheld, cut laju, SFX, freeze-frame, kad punchline, CTA "klik button / link di komen".
+Guna: python tools/lut.py tools/filem-hangat.cube && python tools/cantum.py  -> video/LiveLah-v1.mp4 (+ -kecil)
 """
 import subprocess, os
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-OUT = os.path.join(os.path.dirname(ROOT), "PurpleStrips-v5.mp4")
-SEG = "klip5/seg"; os.makedirs(SEG, exist_ok=True)
+OUT = os.path.join(ROOT, "video", "LiveLah-v1.mp4")
+SEG = "klip/seg"; os.makedirs(SEG, exist_ok=True)
 WM = "delogo=x=855:y=1695:w=95:h=90"          # tanda air ✦ LiveLah
 FONT = "C:/Windows/Fonts/Montserrat-Black.ttf"
 
@@ -20,37 +20,49 @@ HANDHELD = ("scale=1124:1998,crop=1080:1920:x='22+5*sin(t*2.1)+3*sin(t*5.3)':"
 # Shot: (jenis, sumber, mula, tamat, laju, gegar(a,b) relatif shot atau None)
 #  "V" = video, "F" = freeze-frame (sumber, masa, tempoh, teks), "K" = kad hitam (tempoh, [baris])
 SHOT = [
- ("V", "klip5/K1.mp4", 0.3, 4.4, 1.0, (2.4, 3.4)),      # jalan masuk → senyum CU → silau → rakan tutup mata
- ("F", "klip5/K1.mp4", 4.3, 0.8, "PEKERJA #3:\\NTUMBANG"),
- ("V", "klip5/K1.mp4", 4.4, 9.96, 1.15, None),          # merangkak bawah meja, topeng kimpalan, payung
- ("V", "klip5/K1.mp4", 9.96, 11.6, 1.0, None),          # kertas terbang, dia berdiri keliru
- ("V", "klip5/K2.mp4", 0.0, 12.4, 1.1, None),          # pengawal berperisai, lampu suluh, sorok, dialog
- ("K", 2.4, ["Masalah BESAR...", "penyelesaian KECIK."]),
- ("V", "klip5/K3.mp4", 0.0, 13.8, 1.5, None),          # tandas: tampal strip, jam, senyum
- ("V", "klip5/K4.mp4", 0.0, 12.5, 1.0, None),           # tepuk, tabik, kotak, CTA
+ ("V", "klip/K1.mp4", 0.0, 3.6, 1.0, None),            # P: "korang tengok perfume ni" / "okey cut"
+ ("V", "klip/K1.mp4", 3.6, 7.5, 1.3, None),            # ring light, kucing, muka penat
+ ("F", "klip/K1.mp4", 7.4, 0.9, "TAKE\\NKE-27!"),
+ ("V", "klip/K1.mp4", 7.6, 12.4, 1.0, (3.4, 4.2)),     # take lagi: rugi kalau tak beli x2
+ ("V", "klip/K2.mp4", 0.0, 9.6, 1.4, None),            # E: dapur malam, telefon senyap, bil
+ ("V", "klip/K2.mp4", 9.6, 15.0, 1.0, None),           # "Orang lain boleh post hari-hari..."
+ ("K", 2.2, ["Masalah bukan kau...", "...cara kau buat video."]),
+ ("V", "klip/K3.mp4", 0.0, 8.0, 1.25, None),           # S: buka AI Studio, snap gambar, tekan
+ ("V", "klip/K3.mp4", 10.2, 15.0, 1.0, None),          # "Eh upload gambar je? AI siapkan video..."
+ ("V", "klip/K4.mp4", 0.0, 8.45, 1.15, None),          # T: notifikasi, confetti, parcel
+ ("V", "klip/K4.mp4", 8.46, 14.0, 1.0, None),          # "RM39 je sebulan, video unlimited! Klik link..."
+ ("V", "klip/K4.mp4", 14.0, 15.0, 0.5, None),          # A: slow-mo senyum + CTA
 ]
+CTA_SHOT, CTA_AT = 10, 4.3
 
 # SFX: (fail, indeks shot, ofset dalam shot keluaran, gain dB)
 SFX = [
- ("sfx_ding", 0, 1.9, -4), ("sfx_boom", 0, 2.6, -2), ("impact", 0, 2.7, -4), ("sfx_whoosh", 0, 3.4, -6),
- ("huh", 1, 0.1, 0), ("slip", 1, 0.0, 0),
- ("error", 2, 1.2, -8), ("sfx_whoosh", 2, 3.0, -8),
- ("sfx_whoosh", 3, 0.0, -8),
- ("riser", 4, 0.0, -10), ("impact", 4, 1.9, -6), ("dundun", 4, 3.3, -6), ("huh", 4, 10.4, -6),
- ("cricket", 5, 0.0, -2),
- ("sfx_whoosh", 6, 0.0, -8), ("sfx_ding", 6, 5.3, -6), ("sfx_ding", 6, 8.1, -4),
- ("punch", 7, 0.0, -6), ("yay", 7, 3.6, -8), ("wow", 7, 4.0, -12), ("sfx_ding", 7, 6.5, -6),
+ ("sfx_whoosh", 1, 0.0, -8), ("error", 1, 1.0, -8),
+ ("slip", 2, 0.0, 0), ("huh", 2, 0.1, 0),
+ ("sfx_whoosh", 3, 0.0, -8), ("error", 3, 3.4, -10),
+ ("cricket", 4, 0.0, -8), ("cricket", 6, 0.0, -2),
+ ("whoosh-cine", 7, 0.0, -8), ("sfx_ding", 7, 3.2, -6), ("sfx_ding", 8, 2.2, -6), ("wow", 8, 3.6, -12),
+ ("sfx_ding", 9, 1.7, -4), ("sfx_ding", 9, 2.3, -6), ("yay", 9, 3.5, -8), ("punch", 9, 5.3, -8),
+ ("sfx_whoosh", 10, 0.0, -8), ("impact", 10, 4.3, -6), ("sfx_ding", 11, 0.2, -6),
 ]
 
 # Sari kata: (indeks shot, mula, tamat, teks)
 SUB = [
- (0, 3.4, 4.1, r"Aduh, {\c&H00D6FF&}MATA AKU!"),
- (4, 4.5, 6.2, r"Puan, tolong... jangan {\c&H00D6FF&}SENYUM."),
- (4, 6.6, 10.0, r"Aku cuma nak senyum ja..."),
- (6, 0.3, 3.5, r"Strip {\c&H00D6FF&}UNGU V34."),
- (6, 3.6, 6.6, r"Tampal, tunggu {\c&H00D6FF&}30 MINIT."),
- (7, 6.5, 8.0, r"{\c&H00D6FF&}SELAMAT!"),
- (7, 8.1, 10.6, r"Ada {\c&H00D6FF&}COD!"),
+ (0, 2.0, 3.5, r"Okey, {\c&H00D6FF&}CUT!{\c&HFFFFFF&} Fokus balik..."),
+ (3, 0.0, 2.6, r"Korang tengok perfume ni, wangi sangat..."),
+ (3, 2.7, 4.8, r"Rugi kalau tak beli... {\c&H00D6FF&}RUGI KALAU..."),
+ (4, 0.5, 6.5, r"{\c&H00D6FF&}3 JAM{\c&HFFFFFF&} rakam. {\c&H00D6FF&}0{\c&HFFFFFF&} order."),
+ (5, 0.7, 3.2, r"Orang lain boleh post {\c&H00D6FF&}HARI-HARI..."),
+ (5, 3.3, 5.3, r"Aku ni {\c&H00D6FF&}BILA?"),
+ (7, 0.4, 3.0, r"Buka {\c&H00D6FF&}LIVELAH AI STUDIO"),
+ (7, 3.1, 6.3, r"Snap gambar produk {\c&H00D6FF&}SEKALI"),
+ (8, 0.0, 1.9, r"Eh... upload gambar {\c&H00D6FF&}JE?"),
+ (8, 2.1, 3.5, r"AI siapkan {\c&H00D6FF&}VIDEO,"),
+ (8, 3.5, 4.8, r"siap suara {\c&H00D6FF&}BAHASA MELAYU!"),
+ (9, 1.6, 4.2, r"Ting! Ting! {\c&H00D6FF&}ORDER MASUK!"),
+ (9, 4.3, 7.3, r"Post auto ke {\c&H00D6FF&}5 PLATFORM"),
+ (10, 0.3, 2.6, r"{\c&H00D6FF&}RM39{\c&HFFFFFF&} je sebulan,"),
+ (10, 2.8, 4.2, r"video {\c&H00D6FF&}UNLIMITED!"),
 ]
 
 def run(c): subprocess.run(c, check=True)
@@ -110,8 +122,6 @@ TOTAL = t
 def ts(x):
     return f"0:{int(x // 60):02d}:{x % 60:05.2f}"
 
-k2 = 4  # shot pengawal dapat bar BREAKING NEWS
-k2a = mula[k2]; k2b = mula[k2] + 7.0
 ass = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -127,19 +137,18 @@ Style: Mid,Montserrat Black,110,&H0000D6FF,&H00FFFFFF,&H00000000,&H64000000,-1,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-ass += r"Dialogue: 2,0:00:00.00,0:00:02.00,Hook,,0,0,0,,{\fad(0,200)\t(0,150,\fscx120\fscy120)\t(150,300,\fscx100\fscy100)}SENYUM DIA\N{\c&H00D6FF&}BAHAYA!" + "\n"
-ass += f"Dialogue: 2,{ts(k2a + 0.2)},{ts(k2b)},News,,0,0,0,,{{\\fad(150,0)}}  BREAKING NEWS  •  AMARAN: JANGAN PANDANG SENYUMAN DIA  \n"
+ass += r"Dialogue: 2,0:00:00.00,0:00:02.00,Hook,,0,0,0,,{\fad(0,200)\t(0,150,\fscx120\fscy120)\t(150,300,\fscx100\fscy100)}3 JAM RAKAM,\N{\c&H00D6FF&}0 VIDEO SIAP!" + "\n"
 for i, a, b, txt in SUB:
     style = "Mid" if txt.startswith("{\\an5") else "Sub"
     ass += f"Dialogue: 1,{ts(mula[i] + a)},{ts(mula[i] + b)},{style},,0,0,0,,{txt}\n"
-open("klip5/subs.ass", "w", encoding="utf-8").write(ass)
+open("klip/subs.ass", "w", encoding="utf-8").write(ass)
 
 with open(f"{SEG}/list.txt", "w") as f:
     for s in segs: f.write(f"file '{os.path.basename(s)}'\n")
-run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{SEG}/list.txt", "-c", "copy", "klip5/gabung.mp4"])
+run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{SEG}/list.txt", "-c", "copy", "klip/gabung.mp4"])
 
-# campur SFX + overlay sari kata + CTA beg kuning
-ins = ["-i", "klip5/gabung.mp4", "-loop", "1", "-i", "tools/beg.png"]
+# campur SFX + overlay sari kata + CTA klik button / link di komen
+ins = ["-i", "klip/gabung.mp4", "-loop", "1", "-i", "tools/cta.png"]
 fc, labels = [], []
 for n, (f, i, off, g) in enumerate(SFX):
     ins += ["-i", f"sfx/{f}.mp3"]
@@ -147,12 +156,12 @@ for n, (f, i, off, g) in enumerate(SFX):
     fc.append(f"[{n+2}:a]volume={g}dB,adelay={ms}|{ms}[s{n}]"); labels.append(f"[s{n}]")
 fc.append(f"[0:a]volume=-2dB[a0]")
 fc.append(f"[a0]{''.join(labels)}amix=inputs={len(labels)+1}:normalize=0,alimiter=limit=0.95[a]")
-cs = mula[-1] + 8.2  # CTA beg kuning lepas SELAMAT
-fc.append("[0:v]subtitles=klip5/subs.ass[s]")
-fc.append("[1:v]format=rgba,scale=640:-1[b]")
-fc.append(f"[s][b]overlay=x=60:y='1300+20*sin(2*PI*(t-{cs})*2.5)':enable='gte(t,{cs})'[v]")
+cs = mula[CTA_SHOT] + CTA_AT  # CTA masa dia sebut 'klik link'
+fc.append("[0:v]subtitles=klip/subs.ass[s]")
+fc.append("[1:v]format=rgba,scale=860:-1[b]")
+fc.append(f"[s][b]overlay=x=110:y='1180+18*sin(2*PI*(t-{cs})*2.5)':enable='gte(t,{cs})'[v]")
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
-     "-t", f"{TOTAL:.3f}", "-c:v", "libx264", "-crf", "20", "-maxrate", "4600k", "-bufsize", "9200k", "-preset", "slow", "-pix_fmt", "yuv420p",
+     "-t", f"{TOTAL:.3f}", "-c:v", "libx264", "-crf", "20", "-maxrate", "4200k", "-bufsize", "8400k", "-preset", "slow", "-pix_fmt", "yuv420p",
      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", OUT])
 run(["ffmpeg", "-v", "error", "-y", "-i", OUT, "-c:v", "libx264", "-crf", "26", "-preset", "medium",
      "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT.replace(".mp4", "-kecil.mp4")])
